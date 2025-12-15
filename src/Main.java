@@ -12,7 +12,8 @@ public class Main {
             System.out.println("1. Add Contact");
             System.out.println("2. Display Contacts");
             System.out.println("3. Edit Contact");
-            System.out.println("4. Exit");
+            System.out.println("4. Delete Contact");
+            System.out.println("5. Exit");
             System.out.print("Choose an option: ");
 
             int choice = scanner.nextInt();
@@ -66,6 +67,16 @@ public class Main {
                     break;
 
                 case 4:
+                    System.out.print("Enter First Name to edit: ");
+                    String deleteFirst = scanner.nextLine();
+
+                    System.out.print("Enter Last Name to edit: ");
+                    String deleteLast = scanner.nextLine();
+
+                    addressBook.deleteContact(deleteFirst, deleteLast, scanner);
+                    break;
+
+                case 5:
                     running = false;
                     System.out.println("Exiting Address Book.");
                     break;

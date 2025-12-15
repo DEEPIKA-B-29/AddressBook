@@ -54,5 +54,26 @@ public class AddressBook {
         if (!found) {
             System.out.println("Contact not found.");
         }
-}
+    }
+    public void deleteContact(String firstName, String lastName, Scanner scanner) {
+        boolean found = false;
+
+        for (int i = 0; i < contacts.size(); i++) {
+            Contact contact = contacts.get(i);
+
+            if (contact.getFirstName().equalsIgnoreCase(firstName)
+                    && contact.getLastName().equalsIgnoreCase(lastName)) {
+
+                contacts.remove(i);
+                found = true;
+                System.out.println("Contact deleted successfully.");
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("Contact not found.");
+        }
+    }
+
 }
